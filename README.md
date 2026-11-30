@@ -2,6 +2,4 @@
 
 A new Flutter project.
 
-Lab Activity 1: discussion
-
-I integrated dynamic images into newsfeed_card.dart using hasImage and postImage with a ternary condition: if hasImage is true and postImage is provided, it displays Image.asset(postImage!) (or a Placeholder() if postImage is null); if hasImage is false, it renders a small SizedBox instead so text-only posts don't show an image.
+Posts and notifications in Da Space were managed efficiently using strongly-typed const _PostItem and _NotificationItem data models with 10 posts and 20 notifications, rendered via ListView builders and styled with five palette constants in constants.dart. The updates were accomplished by adding dynamic post values (numOfLikes), per-post date entries, and hasImage/postImage toggles, making the AppBar title dynamic, expanding BottomNavigationBarItem navigation, renaming the app to Da Space, and applying the five-color sunset palette to constants.dart and the UI. Along the way, List and const analyzer errors were resolved with final fields, Notification name clashes were fixed with an as notif alias, white NewsFeedCard backgrounds were changed to FB_DARK_PRIMARY with FB_SECONDARY actions, and the post and notification content was updated to fit the context.

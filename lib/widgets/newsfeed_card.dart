@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants.dart';
 import 'custom_font.dart';
 import 'like_comment.dart';
 
@@ -26,6 +27,7 @@ class NewsFeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: FB_DARK_PRIMARY,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -40,7 +42,10 @@ class NewsFeedCard extends StatelessWidget {
                         radius: ScreenUtil().setSp(18),
                         backgroundImage: AssetImage(profileImage!),
                       )
-                    : const Icon(Icons.person),
+                    : const Icon(
+                        Icons.person,
+                        color: FB_SECONDARY,
+                      ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -50,7 +55,7 @@ class NewsFeedCard extends StatelessWidget {
                     CustomFont(
                       text: userName,
                       fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
+                      color: FB_TEXT_COLOR_WHITE,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
@@ -60,14 +65,14 @@ class NewsFeedCard extends StatelessWidget {
                         CustomFont(
                           text: date,
                           fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
+                          color: FB_LIGHT_PRIMARY,
                         ),
                         SizedBox(
                           width: ScreenUtil().setWidth(3),
                         ),
                         Icon(
                           Icons.public,
-                          color: Colors.grey,
+                          color: FB_LIGHT_PRIMARY,
                           size: ScreenUtil().setSp(15),
                         ),
                       ],
@@ -75,14 +80,17 @@ class NewsFeedCard extends StatelessWidget {
                   ],
                 ),
                 const Spacer(),
-                const Icon(Icons.more_horiz),
+                const Icon(
+                  Icons.more_horiz,
+                  color: FB_LIGHT_PRIMARY,
+                ),
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             CustomFont(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: FB_TEXT_COLOR_WHITE,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             hasImage
@@ -108,6 +116,7 @@ class NewsFeedCard extends StatelessWidget {
                 LikeComment(
                   icon: Icons.thumb_up,
                   label: numOfLikes.toString(),
+                  color: FB_SECONDARY,
                   onPressed: () {
                     print('Liked');
                   },
@@ -115,18 +124,23 @@ class NewsFeedCard extends StatelessWidget {
                 LikeComment(
                   icon: Icons.comment,
                   label: 'Comment',
+                  color: FB_SECONDARY,
                   onPressed: () {},
                 ),
                 LikeComment(
                   icon: Icons.redo,
                   label: 'Share',
+                  color: FB_SECONDARY,
                   onPressed: () {},
                 ),
               ],
             ),
             Row(
               children: [
-                const Icon(Icons.person),
+                const Icon(
+                  Icons.person,
+                  color: FB_LIGHT_PRIMARY,
+                ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -136,7 +150,7 @@ class NewsFeedCard extends StatelessWidget {
                   height: ScreenUtil().setHeight(25),
                   width: ScreenUtil().setWidth(330),
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: FB_LIGHT_PRIMARY,
                     borderRadius: BorderRadius.all(
                       Radius.circular(ScreenUtil().setSp(10)),
                     ),
@@ -144,7 +158,7 @@ class NewsFeedCard extends StatelessWidget {
                   child: CustomFont(
                     text: 'Write a comment...',
                     fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
+                    color: FB_DARK_PRIMARY,
                   ),
                 ),
               ],
@@ -156,7 +170,7 @@ class NewsFeedCard extends StatelessWidget {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: FB_PRIMARY,
             ),
           ],
         ),
