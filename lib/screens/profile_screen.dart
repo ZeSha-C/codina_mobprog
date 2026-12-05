@@ -153,7 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             name: 'School',
             post: 'National University - Manila',
             description: 'College of Computing and Information Technologies',
-            labelPrefix: 'School: ',
+            labelPrefix: '',
             isDark: true,
             icon: Icon(
               Icons.school,
@@ -164,9 +164,9 @@ class _ProfileScreenState extends State<ProfileScreen>
           SizedBox(height: ScreenUtil().setHeight(8)),
           CustomInfo(
             name: 'Address',
-            post: 'Manila',
-            description: 'Philippines',
-            labelPrefix: 'Address: ',
+            post: 'Manila, Philippines',
+            description: 'Current City',
+            labelPrefix: '',
             isDark: true,
             icon: Icon(
               Icons.location_on,
@@ -178,8 +178,8 @@ class _ProfileScreenState extends State<ProfileScreen>
           CustomInfo(
             name: 'Birthday',
             post: 'April 7, 2005',
-            description: 'Born on April 7, 2005',
-            labelPrefix: 'Birthday: ',
+            description: '21 years old',
+            labelPrefix: '',
             isDark: true,
             icon: Icon(
               Icons.cake,
