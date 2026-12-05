@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import 'package:material_ui/material_ui.dart';
+import '../widgets/post_card.dart';
 
 class _PostItem {
   const _PostItem({
@@ -8,7 +8,7 @@ class _PostItem {
     required this.numOfLikes,
     required this.hasImage,
     required this.date,
-    required this.profileImage,
+    this.profileImage,
     this.postImage,
   });
 
@@ -17,7 +17,7 @@ class _PostItem {
   final int numOfLikes;
   final bool hasImage;
   final String date;
-  final String profileImage;
+  final String? profileImage;
   final String? postImage;
 }
 
@@ -125,7 +125,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           numOfLikes: post.numOfLikes,

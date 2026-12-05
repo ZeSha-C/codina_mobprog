@@ -2,4 +2,6 @@
 
 A new Flutter project.
 
-Posts and notifications in Da Space were managed efficiently using strongly-typed const _PostItem and _NotificationItem data models with 10 posts and 20 notifications, rendered via ListView builders and styled with five palette constants in constants.dart. The updates were accomplished by adding dynamic post values (numOfLikes), per-post date entries, and hasImage/postImage toggles, making the AppBar title dynamic, expanding BottomNavigationBarItem navigation, renaming the app to Da Space, and applying the five-color sunset palette to constants.dart and the UI. Along the way, List and const analyzer errors were resolved with final fields, Notification name clashes were fixed with an as notif alias, white NewsFeedCard backgrounds were changed to FB_DARK_PRIMARY with FB_SECONDARY actions, and the post and notification content was updated to fit the context.
+Lab Activity 3: discussion
+
+Existing widgets from earlier activities were reused in ProfileScreen for consistency: PostCard renders user wall posts under the Posts tab, CustomInfo displays personal details under the About tab, and CustomButton handles the Follow and Message buttons. The main challenges were asset loading errors from empty or null image paths and UI lag on the emulator from nested tabs and external placeholder URLs. These were solved by adding image-resolution helpers with icon fallbacks, switching to a managed TabController, and using local image assets.

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,8 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _titles = const [
     'Da Space',
     'Notifications',
-    'Explore',
-    'Profile',
+    'David Pierre R. Codina',
   ];
 
   @override
@@ -49,20 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(
-            child: CustomFont(
-              text: 'Explore',
-              fontSize: 18,
-              color: FB_DARK_PRIMARY,
-            ),
-          ),
-          Center(
-            child: CustomFont(
-              text: 'Profile',
-              fontSize: 18,
-              color: FB_DARK_PRIMARY,
-            ),
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -82,7 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.explore), label: 'Explore'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_SECONDARY,

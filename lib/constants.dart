@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Color FB_PRIMARY = Color(0xFFA34054);
 const Color FB_SECONDARY = Color(0xFFED9E59);
