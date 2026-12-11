@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_font.dart';
 
 class CustomInfo extends StatelessWidget {
@@ -10,7 +11,11 @@ class CustomInfo extends StatelessWidget {
     required this.post,
     required this.description,
     this.imageUrl,
+    this.profileImageUrl,
     this.icon,
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfile = false,
     this.labelPrefix = 'Posted: ',
     this.isDark = false,
   });
@@ -19,16 +24,22 @@ class CustomInfo extends StatelessWidget {
   final String post;
   final String description;
   final String? imageUrl;
+  final String? profileImageUrl;
   final Widget? icon;
+  final String date;
+  final int numOfLikes;
+  final bool atProfile;
   final String labelPrefix;
   final bool isDark;
 
   ImageProvider? _resolveImage(String? path) {
     if (path == null || path.trim().isEmpty) return null;
-    if (path.startsWith('http://') || path.startsWith('https://')) {
-      return NetworkImage(path);
-    }
-    return AssetImage(path);
+    final trimmed = path.trim();
+    final ImageProvider base =
+        (trimmed.startsWith('http://') || trimmed.startsWith('https://'))
+            ? NetworkImage(trimmed)
+            : AssetImage(trimmed);
+    return ResizeImage(base, width: 100, height: 100);
   }
 
   Widget _buildLeading() {
@@ -40,7 +51,11 @@ class CustomInfo extends StatelessWidget {
       );
     }
 
-    final provider = _resolveImage(imageUrl);
+    final avatarPath = (profileImageUrl != null &&
+            profileImageUrl!.trim().isNotEmpty)
+        ? profileImageUrl
+        : imageUrl;
+    final provider = _resolveImage(avatarPath);
     if (provider != null) {
       return CircleAvatar(
         radius: ScreenUtil().setSp(24),
@@ -63,43 +78,72 @@ class CustomInfo extends StatelessWidget {
     final subtitleColor = isDark ? FB_SECONDARY : FB_PRIMARY;
     final descColor = isDark ? FB_LIGHT_PRIMARY : FB_DARK_PRIMARY;
 
-    return Container(
-      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          _buildLeading(),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomFont(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(20),
-                  color: titleColor,
-                  fontWeight: FontWeight.w800,
-                ),
-                CustomFont(
-                  text: '$labelPrefix$post',
-                  fontSize: ScreenUtil().setSp(13),
-                  color: subtitleColor,
-                ),
-                CustomFont(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: descColor,
-                  fontStyle: FontStyle.italic,
-                ),
-              ],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        if (atProfile) return;
+        Navigator.of(context).push(
+          PageRouteBuilder(
+            transitionDuration: Duration.zero,
+            reverseTransitionDuration: Duration.zero,
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                DetailScreen(
+              userName: name,
+              postContent: description,
+              date: date,
+              numOfLikes: numOfLikes,
+              imageUrl: imageUrl ?? '',
+              profileImageUrl: profileImageUrl ?? '',
             ),
           ),
-          Icon(
-            Icons.more_horiz,
-            color: titleColor,
-          ),
-        ],
+        );
+      },
+      child: Container(
+        padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+        child: Row(
+          children: [
+            _buildLeading(),
+            SizedBox(
+              width: ScreenUtil().setWidth(10),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomFont(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: titleColor,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomFont(
+                    text: '$labelPrefix$post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: subtitleColor,
+                  ),
+                  CustomFont(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: descColor,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  if (date.isNotEmpty) ...[
+                    SizedBox(height: ScreenUtil().setHeight(5)),
+                    CustomFont(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey.shade500,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Icon(
+              Icons.more_horiz,
+              color: titleColor,
+            ),
+          ],
+        ),
       ),
     );
   }

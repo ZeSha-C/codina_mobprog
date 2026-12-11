@@ -2,6 +2,6 @@
 
 A new Flutter project.
 
-Lab Activity 3: discussion
+Lab Activity 4: discussion
 
-Existing widgets from earlier activities were reused in ProfileScreen for consistency: PostCard renders user wall posts under the Posts tab, CustomInfo displays personal details under the About tab, and CustomButton handles the Follow and Message buttons. The main challenges were asset loading errors from empty or null image paths and UI lag on the emulator from nested tabs and external placeholder URLs. These were solved by adding image-resolution helpers with icon fallbacks, switching to a managed TabController, and using local image assets.
+A DetailScreen was added so tapping a PostCard or notification opens the full post view, while profile About items stay non-clickable via the atProfile flag. Notification icons now show profile images with a person icon fallback, and both DetailScreen and PostCard were made stateful so the Like button updates the count live. Emulator lag and freezing during navigation were fixed by downscaling images with ResizeImage and cacheWidth, using zero-duration route transitions, and aligning package imports.

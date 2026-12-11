@@ -83,12 +83,14 @@ class _ProfileScreenState extends State<ProfileScreen>
     super.dispose();
   }
 
-  ImageProvider? _resolveImage(String? path) {
+  ImageProvider? _resolveImage(String? path, {int width = 400}) {
     if (path == null || path.trim().isEmpty) return null;
-    if (path.startsWith('http://') || path.startsWith('https://')) {
-      return NetworkImage(path);
-    }
-    return AssetImage(path);
+    final trimmed = path.trim();
+    final ImageProvider base =
+        (trimmed.startsWith('http://') || trimmed.startsWith('https://'))
+            ? NetworkImage(trimmed)
+            : AssetImage(trimmed);
+    return ResizeImage(base, width: width);
   }
 
   Widget _buildPhotoWidget(String? path) {
@@ -101,6 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       return Image.network(
         path,
         fit: BoxFit.cover,
+        cacheWidth: 360,
         errorBuilder: (context, error, stackTrace) => const Center(
           child: Icon(Icons.broken_image, color: FB_SECONDARY),
         ),
@@ -109,6 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Image.asset(
       path,
       fit: BoxFit.cover,
+      cacheWidth: 360,
       errorBuilder: (context, error, stackTrace) => const Center(
         child: Icon(Icons.broken_image, color: FB_SECONDARY),
       ),
@@ -155,6 +159,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             description: 'College of Computing and Information Technologies',
             labelPrefix: '',
             isDark: true,
+            atProfile: true,
             icon: Icon(
               Icons.school,
               size: ScreenUtil().setSp(30),
@@ -168,6 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             description: 'Current City',
             labelPrefix: '',
             isDark: true,
+            atProfile: true,
             icon: Icon(
               Icons.location_on,
               size: ScreenUtil().setSp(30),
@@ -181,6 +187,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             description: '21 years old',
             labelPrefix: '',
             isDark: true,
+            atProfile: true,
             icon: Icon(
               Icons.cake,
               size: ScreenUtil().setSp(30),
@@ -226,8 +233,8 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
-    final coverProvider = _resolveImage(_coverImage);
-    final avatarProvider = _resolveImage(_avatarImage);
+    final coverProvider = _resolveImage(_coverImage, width: 720);
+    final avatarProvider = _resolveImage(_avatarImage, width: 160);
 
     return Container(
       color: FB_DARK_PRIMARY,
